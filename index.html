@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Production & Pricing Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>FarmFeed Calculator</h1>
+<p class="muted">Simplifying feed production, costing, and profit planning</p>
+
+
+<!-- Product Info Card -->
+<div class="card">
+  <div class="row-input">
+    <label>Product Name</label>
+    <input id="productName" type="text" placeholder="e.g., Broiler Grower Feed" />
+  </div>
+  <div class="row-input">
+    <label>Final Bag Size (kg)</label>
+    <input id="finalBagSize" type="number" min="0.1" step="0.1" value="40" />
+  </div>
+  <div class="row-input">
+    <label>Desired Profit Margin (%) <span class="muted">(optional)</span></label>
+    <input id="profitPct" type="number" min="0" step="0.1" placeholder="e.g., 15" />
+  </div>
+</div>
+
+<!-- Ingredients Card -->
+<div class="card">
+  <div id="items"></div>
+  <button class="btn primary" id="add">+ Add Ingredient</button>
+  <button class="btn primary" id="calc">Calculate</button>
+  <div class="footer">Enter decimals if needed (e.g., 39.5 kg)</div>
+</div>
+
+<!-- Results Card -->
+<div class="card">
+  <h3>Results</h3>
+  <div class="results-grid">
+    <div class="result-item"><strong>Total Raw Weight</strong><span id="totalWeight">—</span> kg</div>
+    <div class="result-item"><strong>Total Cost</strong>Rs <span id="totalCost">—</span></div>
+    <div class="result-item"><strong>Final Bags Prepared</strong><span id="finalBags">—</span></div>
+    <div class="result-item"><strong>Leftover</strong><span id="leftover">—</span> kg</div>
+    <div class="result-item"><strong>Cost per kg</strong>Rs <span id="costPerKg">—</span></div>
+    <div class="result-item"><strong>Cost per Bag</strong>Rs <span id="costPerBag">—</span></div>
+    <div class="result-item"><strong>Suggested Price</strong>Rs <span id="suggestedPrice">—</span></div>
+    <div class="result-item"><strong>Profit per Bag</strong>Rs <span id="profitPerBag">—</span></div>
+  </div>
+  <p id="warnings" class="danger"></p>
+</div>
+
+</div> <!-- container end -->
+
+<script src="app.js"></script>
+</body>
+</html>
